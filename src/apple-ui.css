@@ -1,0 +1,273 @@
+/* PAMULANG DIGITAL â€” Apple-inspired visual refinement */
+/* Presentation layer only. No templates, data, navigation logic or API changes. */
+
+/* 01. Design tokens */
+:root{--primary:#047857;--forest:#064E3B;--soft:#ECFDF5;--mint:#ECFDF5;--bg:#F5F5F7;--surface:#FFFFFF;--text:#1D1D1F;--secondary:#86868B;--muted:#68686D;--border:#E5E5EA;--neutral-soft:#F5F5F7;--radius-sm:10px;--radius-md:16px;--radius-lg:22px;--shadow:0 2px 8px rgba(0,0,0,.025);--shadow-hover:0 8px 24px rgba(0,0,0,.055);--ease-ui:180ms cubic-bezier(.2,.7,.3,1);font-family:Inter,Arial,sans-serif;color:var(--text);background:var(--bg);color-scheme:light}
+:root.dark{--primary:#34D399;--forest:#064E3B;--soft:#18352C;--mint:#18352C;--bg:#111113;--surface:#1C1C1E;--text:#F5F5F7;--secondary:#98989D;--muted:#AEAEB2;--border:#353539;--neutral-soft:#252527;--shadow:0 2px 8px rgba(0,0,0,.12);--shadow-hover:0 8px 24px rgba(0,0,0,.2);color-scheme:dark}
+body{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:400;line-height:1.65;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.25}
+p{color:var(--muted)}
+.section{padding-block:76px}
+.section-heading{margin-bottom:30px;gap:24px}
+.section-heading h2,.profile-copy h2,.faq-section h2{font-size:clamp(28px,3.2vw,42px);line-height:1.18;margin:9px 0 12px}
+.section-heading p,.faq-section>div:first-child p{font-size:15px;line-height:1.7}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:1.35px;color:var(--primary)}
+.data-source{font-size:12px;line-height:1.75;margin-top:20px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* 02. Header and existing desktop/mobile navigation */
+.utility{background:var(--surface);color:var(--muted);border-bottom:1px solid var(--border);font-size:11px}
+.utility-inner{min-height:32px}
+.site-header{background:var(--surface);border-bottom:1px solid var(--border);box-shadow:none}
+.navbar{height:72px;gap:20px}
+.brand strong{font-weight:700;letter-spacing:-.045em}
+.brand small{font-weight:600;letter-spacing:2.3px}
+.mega-trigger,.mega-home{font-weight:500;border-radius:8px;transition:background var(--ease-ui),color var(--ease-ui)}
+.mega-trigger:hover,.mega-trigger.is-active,.mega-home:hover{background:var(--soft);color:var(--primary)}
+.mega-panel{background:var(--surface);box-shadow:0 12px 24px rgba(0,0,0,.07);border-color:var(--border)}
+.mega-column-label{font-weight:600;font-size:11px;letter-spacing:.9px}
+.mega-item,.mega-feature-card{border-radius:12px}
+.mega-item:hover,.mega-item:focus-visible{background:var(--neutral-soft)}
+.mega-item-copy strong{font-weight:600;font-size:14px}
+.mega-item-copy small{font-size:12px;line-height:1.65}
+.mega-feature-card{background:var(--surface);border-color:var(--border)}
+.mega-feature-card:hover{background:var(--neutral-soft);border-color:var(--primary)}
+#app .mega-item-icon,#app .mega-feature-icon{width:28px;height:32px}
+.mobile-nav-overlay{background:var(--surface)}
+.mobile-nav-header{background:var(--surface)}
+.mobile-nav-main-link{font-weight:500;letter-spacing:-.04em}
+.mobile-nav-subtitle{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:700}
+.mobile-nav-cta{background:#047857;color:#fff;border-radius:12px}
+
+/* 03. Buttons and interaction states */
+.button{font-weight:600;border-radius:12px;transition:background var(--ease-ui),border-color var(--ease-ui),color var(--ease-ui),box-shadow var(--ease-ui);min-height:42px}
+.button:hover{transform:none;filter:none}
+.button.primary,.search-cta{background:#047857;color:#fff}
+.button.primary:hover,.search-cta:hover{background:#064E3B}
+.button.outline{background:var(--surface);border-color:var(--border);color:var(--primary)}
+.button.outline:hover{border-color:var(--primary);background:var(--soft)}
+.button.lime{background:#fff;color:#064E3B}
+.button.lime:hover{background:#ECFDF5}
+.button.ghost{background:transparent;border-color:rgba(255,255,255,.48);color:#fff}
+.button.ghost:hover{background:rgba(255,255,255,.1)}
+.text-button{font-weight:600;font-size:13px;white-space:normal}
+#app .icon-button:hover,.mobile-nav-overlay .mobile-nav-close:hover,.modal-overlay .icon-button:hover{background:transparent;color:var(--primary)}
+
+/* 04. Existing hero composition and photography */
+.hero-section{padding-top:28px}
+.hero-panel{background:#064E3B;border-radius:var(--radius-lg);min-height:465px;box-shadow:none}
+.hero-panel:before{display:none}
+.hero-orbit{opacity:.2}
+.hero-content{padding:48px 26px 48px 48px}
+.hero-content h1{font-size:clamp(38px,4.15vw,58px);font-weight:700;line-height:1.13;letter-spacing:-.045em;margin:22px 0 20px}
+.hero-content h1 span{color:#C6E8D8}
+.hero-content .hero-label{background:transparent;border:0;padding:0;border-radius:0;color:#D6EAE1;font-weight:600;line-height:1.6;letter-spacing:1px}
+.live-dot{background:#B7E8CC;box-shadow:none}
+.hero-content p{font-size:15px;line-height:1.8;color:#E0EDE7}
+.hero-note{color:#D6EAE1;font-size:12px}
+.hero-photo:after{background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 28%)}
+.hero-photo figcaption{font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.visual-float{border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.12);border:1px solid var(--border)}
+.hero-search{margin:16px auto 0;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px 12px 18px}
+.hero-search>span:nth-child(2){font-size:14px}
+.hero-search:hover{border-color:var(--primary)}
+.hero-search kbd{background:var(--neutral-soft);border-color:var(--border)}
+.search-cta{border-radius:9px;font-weight:600}
+
+/* 05. Shared surfaces: retain all existing grid arrangements */
+:is(.service-card,.stat-card,.budget-card,.stat-insight,.profile-panel,.leader-card,.priority-panel,.village-card,.map-panel,.facility-card,.boundary-panel,.news-card,.calendar-box,.event-list,.agenda-preview,.budget-note,.emergency-panel,.contact-card,.office-panel,.faq-item){background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow);min-width:0}
+:is(.service-grid,.stats-grid,.budget-grid,.leadership-grid,.villages-grid,.facility-grid,.news-grid,.emergency-grid,.calendar-panel,.upcoming-agenda,.gallery-grid){gap:16px}
+.service-card{padding:23px;min-height:225px;transition:background var(--ease-ui),border-color var(--ease-ui),box-shadow var(--ease-ui),transform var(--ease-ui)}
+.service-card h3{font-size:17px;font-weight:600;margin:14px 0 8px;line-height:1.4}
+.service-card p{font-size:13px;line-height:1.65;margin-bottom:18px}
+.service-card.featured{background:var(--surface);color:var(--text);border-color:var(--primary)}
+.service-card.featured p,.service-card.featured .card-arrow{color:var(--muted)}
+.service-card.featured .card-link{color:var(--primary)}
+.service-card.featured .service-channel{color:var(--muted);background:transparent}
+#app .service-card.featured .service-icon,#app .service-card.featured:hover .service-icon{color:var(--primary);background:transparent}
+#app .service-icon{width:28px;height:28px;align-self:flex-start}
+#app .service-icon>svg.lucide{width:22px;height:22px}
+.service-channel{padding:0;background:transparent;color:var(--muted);border-radius:0;font-size:11px;font-weight:500;margin-bottom:10px}
+.card-link{font-weight:600;font-size:12px;line-height:1.5}
+@media(hover:hover){.service-card:hover,.village-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--primary);background:var(--surface)}}
+
+/* 06. Statistics and transparency */
+.statistics-section,.transparency-section{background:var(--neutral-soft);border-block:1px solid var(--border)}
+.stat-card,.budget-card{padding:26px}
+.stat-label,.budget-card p{font-size:13px;font-weight:500;margin-top:13px}
+.stat-card strong,.budget-card strong{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.3}
+.stat-card strong{font-size:clamp(27px,3.1vw,40px)}
+.budget-card strong{font-size:clamp(21px,2.3vw,32px);overflow-wrap:anywhere}
+.stat-card small,.budget-card small{font-size:12px;line-height:1.6}
+.stat-insight{padding:28px;margin-top:16px}
+.stat-insight h3{font-size:21px;font-weight:600}
+.stat-insight p,.chart-legend>div{font-size:13px}
+.donut strong{font-weight:700}
+.demo-label{font-size:10px;font-weight:600;letter-spacing:.55px;background:#F8F3E8;border:1px solid #E5D8B9;color:#78551C;border-radius:7px}
+.dark .demo-label{background:#322A1D;border-color:#59472A;color:#E8CA90}
+.progress-track{height:6px;background:var(--border);border-radius:999px}
+.progress-track span{background:var(--primary)}
+.budget-note{padding:17px 20px;font-size:13px;border-radius:12px}
+
+/* 07. Profile, leadership and administrative areas */
+.profile-panel{padding:22px;gap:36px}
+.profile-visual{background:#064E3B;border-radius:14px}
+.profile-visual:before{display:none}
+.profile-copy p{font-size:15px;line-height:1.75}
+.profile-photo span{background:rgba(0,0,0,.65);border-color:rgba(255,255,255,.2);border-radius:8px}
+.identity-details>div,.priority-grid article,.boundary-grid article{background:var(--neutral-soft);border:1px solid var(--border);border-radius:12px}
+.identity-details small{font-size:11px}
+.identity-details strong{font-size:13px;font-weight:600}
+.leadership-section,.villages-section{padding-top:28px}
+.leader-card{padding:24px;gap:18px}
+#app .leader-avatar{width:44px;height:44px;align-self:flex-start}
+.leader-card h3{font-size:20px;font-weight:600}
+.leader-card p{font-size:13px}
+.priority-panel{padding:26px}
+.priority-number{font-weight:600;font-size:24px}
+.priority-grid p{font-size:13px;line-height:1.65}
+.village-card{padding:20px;gap:12px;transition:border-color var(--ease-ui),transform var(--ease-ui),box-shadow var(--ease-ui)}
+.village-number{background:transparent;padding:4px 0;color:var(--primary);font-weight:600;font-variant-numeric:tabular-nums}
+.village-card h3{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.village-card p,.village-card small{font-size:11px;line-height:1.6}
+
+/* 08. Interactive map and public facility directory */
+.map-panel{overflow:hidden}
+.map-sidebar{padding:24px;border-right:1px solid var(--border)}
+.map-sidebar h3{font-size:17px;font-weight:600}
+.map-sidebar p{font-size:13px}
+.facility-filter{border-radius:9px;font-size:13px;font-weight:500;padding:11px 10px;transition:background var(--ease-ui),color var(--ease-ui)}
+.facility-filter:hover{background:var(--neutral-soft);color:var(--text)}
+.facility-filter.active{background:var(--soft);color:var(--primary);font-weight:600}
+.facility-filter small{font-size:11px}
+.facility-toolbar h3{font-size:21px;font-weight:600}
+.facility-search{background:var(--surface);border-radius:12px;min-height:44px}
+.facility-search:focus-within{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:2px}
+.facility-search input{font-size:13px}
+.facility-search input::placeholder{color:var(--muted);opacity:1}
+.facility-card{padding:22px;gap:14px}
+.facility-card h3{font-size:16px;font-weight:600}
+.facility-card p{font-size:13px;line-height:1.65}
+.facility-card .facility-address{font-size:12px;align-items:flex-start}
+.facility-links>a:last-child{font-size:12px}
+.boundary-panel{padding:24px}
+.boundary-grid p{font-size:13px}
+.boundary-panel>small{font-size:12px}
+.facility-map-shell .leaflet-bar{border:1px solid #E5E5EA;border-radius:9px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.facility-map-shell .leaflet-bar a{background:#fff;color:#1D1D1F}
+.facility-map-shell .leaflet-bar a:hover{background:#F5F5F7}
+.facility-map-shell .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.12)}
+.facility-map-shell .leaflet-popup-content{font-family:Inter,Arial,sans-serif;color:#1D1D1F;line-height:1.6}
+.facility-map-shell .leaflet-popup-content a{color:#047857}
+
+/* 09. Editorial news and gallery. Preserve existing photo URLs and links. */
+.filter-tabs{gap:8px;margin-bottom:22px}
+.filter-tabs button{font-size:13px;font-weight:500;padding:9px 16px;border-radius:999px;transition:background var(--ease-ui),color var(--ease-ui),border-color var(--ease-ui)}
+.filter-tabs button:hover{border-color:var(--primary);color:var(--primary)}
+.filter-tabs button.active{background:#047857;border-color:#047857;color:white}
+.news-card{display:flex;flex-direction:column;overflow:hidden}
+#berita .news-image{margin:0;border-radius:15px 15px 0 0;align-items:center;justify-content:center}
+#berita .news-image.has-news-photo{background:var(--neutral-soft)}
+#berita .news-image:not(.has-news-photo){background:var(--neutral-soft);color:var(--muted)}
+#berita .news-image span{font-weight:500;letter-spacing:0;font-size:11px}
+#berita .news-card:hover .news-image img{transform:scale(1.025)}
+.news-copy{padding:23px;display:flex;flex-direction:column;flex:1}
+.news-meta{font-size:11px;flex-wrap:wrap;justify-content:space-between}
+.news-meta>span{padding:0;background:none;color:var(--primary);font-weight:600}
+.news-copy h3{font-size:20px;font-weight:600;line-height:1.4;margin:13px 0 10px;letter-spacing:-.025em}
+.news-copy p{font-size:13px;line-height:1.7;margin-bottom:18px}
+.news-source{font-size:12px;margin-top:auto}
+.gallery-card,.gallery-card:first-child{display:flex;flex-direction:column;height:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow);overflow:hidden}
+.gallery-card>img,.gallery-card .gallery-fallback{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.gallery-card .gallery-fallback{display:flex;justify-content:center;align-items:center;background:var(--neutral-soft)}
+.gallery-card:after{display:none}
+.gallery-card:hover>img{transform:none}
+.gallery-card figcaption{position:relative;inset:auto;flex:1;padding:19px 20px;gap:12px;color:var(--text);background:var(--surface)}
+.gallery-card figcaption small{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.8px}
+.gallery-card figcaption h3{font-size:18px;font-weight:600;margin-top:6px}
+#app .gallery-card figcaption .icon-button{color:var(--primary);background:transparent;border-color:transparent}
+#app .gallery-card figcaption .icon-button:hover{color:var(--primary);opacity:.75}
+
+/* 10. Calendar, agenda, contacts and office details */
+.calendar-box,.event-list{padding:24px}
+.calendar-top h3,.event-top h3{font-size:18px;font-weight:600}
+.calendar-grid button{height:42px;font-size:13px;border-radius:9px;transition:background var(--ease-ui),color var(--ease-ui)}
+.calendar-grid button:hover{background:var(--neutral-soft)}
+.calendar-grid button.selected,.calendar-grid button.selected:hover{background:#047857;color:#fff}
+.weekday{font-weight:500;font-size:12px}
+.empty-state{font-size:14px;line-height:1.65}
+.agenda-preview{padding:22px}
+.agenda-preview h3{font-weight:600;font-size:17px}
+.agenda-preview p,.agenda-preview small{font-size:13px}
+.emergency-panel{padding:26px}
+#app .emergency-symbol{width:36px;height:36px}
+.emergency-panel h2{font-weight:700;font-size:24px}
+.emergency-panel p{font-size:13px}
+.contact-card{padding:20px}
+.contact-card h3{font-size:16px;font-weight:600}
+.contact-card>small,.contact-card .text-button{font-size:12px}
+.contact-number{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.office-panel{padding:28px}
+.office-panel h3{font-size:21px;font-weight:600}
+.office-panel p,.office-hours{font-size:13px}
+.office-panel small{font-size:12px}
+
+/* 11. FAQ, final CTA, footer and dialogs */
+.faq-section{padding-top:26px}
+.faq-list{gap:0;border-block:1px solid var(--border);background:var(--surface);border-radius:var(--radius-md);overflow:hidden}
+.faq-item,.faq-item.expanded{border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
+.faq-item:last-child{border-bottom:0}
+.faq-item>button{font-size:14px;font-weight:600;padding:20px 22px;min-height:58px;transition:background var(--ease-ui)}
+.faq-item>button:hover{background:var(--neutral-soft)}
+.faq-item>button:focus-visible{outline-offset:-3px}
+.faq-item p{font-size:14px;padding:0 22px 22px;line-height:1.75}
+.final-cta{background:#064E3B;border-radius:var(--radius-lg);padding:42px;margin-bottom:76px}
+.final-cta p{font-size:14px;color:#E0EDE7}
+.site-footer{background:var(--surface);border-top:1px solid var(--border);padding-top:48px}
+.footer-grid h3{font-weight:600;font-size:14px}
+.footer-grid p,.footer-grid a:not(.brand),.footer-link{font-size:13px;line-height:1.8}
+.footer-bottom{font-size:12px}
+.modal-overlay{background:rgba(0,0,0,.38);backdrop-filter:blur(6px)}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.16)}
+.modal-heading input{font-size:15px}
+.modal-heading input::placeholder{color:var(--muted);opacity:1}
+.search-results button:hover{background:var(--neutral-soft)}
+.search-results button strong{font-weight:600;font-size:14px}
+.detail-note{background:var(--neutral-soft);color:var(--text);border:1px solid var(--border)}
+
+/* 12. Responsive refinement. Preserve existing section order and navigation breakpoints. */
+@media(min-width:1081px) and (max-width:1200px){.navbar{gap:12px}.mega-trigger,.mega-home{font-size:12px;padding:10px 8px}.nav-actions{gap:5px}.login-button{padding:10px 13px}}
+@media(max-width:1100px){.section{padding-block:60px}.service-card{padding:19px}.village-card{padding:17px}.budget-card,.stat-card{padding:21px}.hero-content{padding:38px 24px 38px 34px}}
+@media(max-width:950px){.hero-panel{min-height:390px}.hero-content h1{font-size:clamp(33px,4.7vw,45px)}.hero-content p{font-size:14px}.profile-panel{gap:24px}.news-copy{padding:18px}.news-copy h3{font-size:18px}.leader-card{padding:20px}.map-sidebar{padding:20px}}
+@media(max-width:850px){.gallery-card:first-child{grid-column:1/-1}.gallery-card:first-child>img,.gallery-card:first-child .gallery-fallback{aspect-ratio:16/8}.leader-card{gap:12px}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}.section{padding-block:44px}.section-heading{gap:12px;margin-bottom:23px}.section-heading h2,.profile-copy h2,.faq-section h2{font-size:29px}.section-heading p,.profile-copy p,.faq-section>div:first-child p{font-size:14px}.navbar{height:65px;gap:6px}.nav-actions{gap:3px}.nav-actions .icon-button{width:34px;height:38px}.nav-actions .login-button{padding:8px 9px;min-height:36px}.brand strong{font-size:18px}.hero-section{padding-top:16px}.hero-panel{min-height:0;border-radius:20px}.hero-content{padding:30px 23px 0}.hero-content h1{font-size:clamp(32px,8.4vw,43px);margin:18px 0 15px}.hero-content p{font-size:14px;line-height:1.7}.hero-content .hero-label{font-size:10px}.hero-visual.has-photo{margin-top:24px;min-height:260px}.hero-search{width:100%;margin-top:12px;padding:9px 10px;gap:9px}.hero-search>span:nth-child(2){font-size:12px}.hero-actions .button{font-size:12px;padding:10px 12px}.service-grid,.stats-grid,.budget-grid,.leadership-grid,.villages-grid,.facility-grid,.news-grid,.emergency-grid,.calendar-panel,.upcoming-agenda,.gallery-grid{gap:12px}.service-card{padding:15px;min-height:215px}.service-card h3{font-size:15px;margin-top:12px}.service-card p{font-size:12px}.service-channel{font-size:10px}.card-link{font-size:11px}.stat-card,.budget-card{padding:19px}.stat-card strong{font-size:28px}.budget-card strong{font-size:29px}.stat-label{font-size:12px}.stat-insight{padding:19px;gap:15px}.chart-legend>div{font-size:11px}.profile-panel{padding:14px;gap:20px}.profile-photo{min-height:245px}.profile-copy{padding:0 5px 10px}.identity-details strong{font-size:12px}.leadership-section,.villages-section{padding-top:16px}.leader-card{padding:18px;gap:12px}.leader-card h3{font-size:18px}.priority-panel,.boundary-panel{padding:18px}.priority-grid article,.boundary-grid article{padding:12px}.priority-grid p,.boundary-grid p{font-size:12px}.village-card{padding:16px}.map-sidebar{border-right:0;border-bottom:1px solid var(--border);padding:19px}.facility-card{padding:18px}.facility-card p{font-size:12px}.news-copy{padding:20px}.news-copy h3{font-size:19px}.news-copy p{font-size:13px}.gallery-card:first-child{grid-column:auto}.gallery-card:first-child>img,.gallery-card:first-child .gallery-fallback{aspect-ratio:16/10}.gallery-card figcaption{padding:16px}.calendar-box,.event-list{padding:18px}.calendar-grid button{height:40px}.emergency-panel{padding:20px;gap:12px}.emergency-panel h2{font-size:21px}.emergency-panel>div:nth-child(2){flex-basis:calc(100% - 48px)}.contact-card{padding:15px}.contact-card h3{font-size:14px}.contact-card>small,.contact-card .text-button{font-size:11px}.contact-number{font-size:15px}.office-panel{padding:20px}.faq-section{padding-top:16px}.faq-item>button{padding:17px 18px}.faq-item p{padding:0 18px 18px;font-size:13px}.final-cta{padding:26px;margin-bottom:44px}.site-footer{padding-top:35px}.footer-grid p,.footer-grid a:not(.brand),.footer-link{font-size:12px}}
+@media(max-width:360px){.wrap{width:calc(100% - 20px)}.brand{gap:5px}.brand-icon{width:30px;height:30px}.brand strong{font-size:16px}.brand small{font-size:7px;letter-spacing:1.8px}.nav-actions{gap:2px}.nav-actions .icon-button{width:32px;height:36px}.nav-actions .login-button{padding:8px;font-size:11px}.hero-content{padding-inline:18px}.hero-content h1{font-size:30px}.stat-insight{gap:10px}.chart-legend>div{font-size:10px}.stat-card{padding:14px}.stat-card strong{font-size:25px}}
+/* Restore original hero presentation while retaining Apple UI elsewhere. */
+.hero-section{padding-top:25px}
+.hero-panel{min-height:465px;border-radius:28px;background:linear-gradient(115deg,#064e3b 4%,#047857 85%)}
+.hero-panel:before{display:block}
+.hero-orbit{opacity:1}
+.hero-content{padding:50px 0 56px 55px}
+.hero-content h1{font-size:clamp(38px,4.2vw,56px);font-weight:800;line-height:1.13;letter-spacing:-.045em;margin:24px 0 18px}
+.hero-content h1 span{color:#a7f3d0}
+.hero-content .hero-label{padding:7px 12px;border:1px solid #ffffff30;background:#ffffff12;border-radius:50px;color:#d1fae5;font-size:10px;font-weight:700;letter-spacing:1.4px}
+.hero-content p{color:#d1fae5;font-size:15px;line-height:1.8}
+.hero-section .live-dot{background:#86efac;box-shadow:0 0 0 4px #86efac20}
+.hero-section .button{padding:13px 20px;font-size:13px;font-weight:700;min-height:0;border-radius:12px;transition:transform .2s,filter .2s}
+.hero-section .button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.hero-section .button.lime,.hero-section .button.lime:hover{background:#d1fae5;color:#064e3b}
+.hero-section .button.ghost,.hero-section .button.ghost:hover{background:#ffffff0a;border-color:#ffffff50;color:#fff}
+.hero-note{color:#c2e7d8;font-size:12px;margin-top:24px}
+.hero-photo:after{background:linear-gradient(90deg,#04785780,transparent 45%),linear-gradient(0deg,#022c2266,transparent 45%)}
+.hero-photo figcaption{font-size:10px;text-shadow:none}
+.visual-float{border-radius:15px;box-shadow:0 12px 30px #022c2240;border:0}
+.hero-search{margin:-20px auto 0;width:min(820px,calc(100% - 42px));padding:12px 15px 12px 20px;gap:14px;border-radius:17px;box-shadow:0 12px 35px #0f172a0b}
+.hero-search>span:nth-child(2){font-size:13px}
+.hero-search:hover{border-color:var(--border)}
+.hero-search kbd{background:transparent}
+.hero-search .search-cta{border-radius:10px;font-size:12px;font-weight:700;background:#047857}
+@media(max-width:1150px){.hero-content{padding-left:37px}}
+@media(max-width:950px){.hero-panel{min-height:390px}.hero-content{padding-block:40px}.hero-content h1{font-size:42px}.hero-content p{font-size:13px}.hero-section .hero-actions .button{padding:11px 14px}}
+@media(max-width:640px){.hero-section{padding-top:14px}.hero-panel{min-height:390px;border-radius:22px}.hero-content{padding:30px 23px 8px}.hero-content h1{font-size:clamp(33px,8.8vw,45px);margin:20px 0 15px}.hero-content p{font-size:13px}.hero-note{margin-top:17px;font-size:11px}.hero-section .hero-actions .button{font-size:12px;padding:11px 12px}.hero-visual.has-photo{min-height:280px;margin-top:25px}.hero-photo:after{background:linear-gradient(0deg,#022c2290,transparent 65%)}.hero-photo figcaption{font-size:9px}.hero-search{width:calc(100% - 20px);gap:8px;padding:9px 9px 9px 12px;border-radius:13px}.hero-search>span:nth-child(2){font-size:11px}.hero-search .search-cta{font-size:11px;padding:9px 12px;gap:5px}}
+@media(max-width:350px){.hero-content{padding-inline:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.service-card:hover,.village-card:hover,#berita .news-card:hover .news-image img,.hero-section .button:hover{transform:none}}

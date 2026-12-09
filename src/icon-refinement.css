@@ -1,0 +1,61 @@
+/* Pamulang Digital | Apple-inspired icon interface */
+/* Icon presentation only. Existing layout, typography and theme tokens are preserved. */
+:root{--ui-icon-small:16px;--ui-icon-medium:20px;--ui-icon-large:22px;--ui-icon-stroke:1.65;--ui-icon-color:var(--muted)}
+
+/* Consistent Lucide outline geometry; excludes illustrations, logos and map markers. */
+svg.lucide{stroke-width:var(--ui-icon-stroke);flex-shrink:0}
+
+/* Remove decorative icon backgrounds without changing card dimensions. */
+#app :is(.service-icon,.float-icon,.mega-item-icon,.mega-feature-icon,.leader-avatar,.emergency-symbol){background:transparent;border-color:transparent;box-shadow:none;border-radius:0;color:var(--ui-icon-color)}
+#app :is(.service-icon,.float-icon,.mega-item-icon,.mega-feature-icon,.leader-avatar,.emergency-symbol)>svg.lucide{width:var(--ui-icon-large);height:var(--ui-icon-large);stroke-width:var(--ui-icon-stroke)}
+#app .featured .service-icon{background:transparent;color:#fff}
+#app .featured .service-icon>svg.lucide{color:inherit}
+#app :is(.service-card,.stat-card,.budget-card,.facility-card,.contact-card,.agenda-preview):hover .service-icon{color:var(--primary)}
+#app .service-card.featured:hover .service-icon{color:inherit}
+
+/* Header, navigation and icon-only controls: preserve hit areas and focus states. */
+#app .icon-button,.mobile-nav-overlay .mobile-nav-close{background:transparent;border-color:transparent;box-shadow:none;color:var(--ui-icon-color);transition:color .18s ease,background-color .18s ease}
+#app .icon-button>svg.lucide,.mobile-nav-overlay .mobile-nav-close>svg.lucide{width:var(--ui-icon-medium);height:var(--ui-icon-medium);stroke-width:var(--ui-icon-stroke)}
+#app .icon-button:hover,.mobile-nav-overlay .mobile-nav-close:hover{background:transparent;color:var(--primary)}
+#app .icon-button[aria-expanded=true],#app .icon-button[aria-pressed=true]{color:var(--primary)}
+#app .icon-button:focus-visible,.mobile-nav-overlay .mobile-nav-close:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+#app .mega-trigger>svg.lucide{width:var(--ui-icon-small);height:var(--ui-icon-small)}
+#app .mega-item-icon>svg.lucide,#app .mega-feature-icon>svg.lucide{width:var(--ui-icon-medium);height:var(--ui-icon-medium)}
+#app :is(.mega-item,.mega-feature-card):hover :is(.mega-item-icon,.mega-feature-icon),#app :is(.mega-item,.mega-feature-card):focus-visible :is(.mega-item-icon,.mega-feature-icon){color:var(--primary)}
+#app .mega-trigger.is-active>svg.lucide{color:var(--primary)}
+
+/* Mobile overlay is teleported outside the application root. */
+.mobile-nav-overlay .mobile-nav-close{border-radius:0}
+.mobile-nav-overlay .mobile-nav-brand{background:transparent;border-color:transparent;box-shadow:none;border-radius:0}
+.mobile-nav-overlay .mobile-nav-brand>svg.lucide{width:var(--ui-icon-large);height:var(--ui-icon-large)}
+.mobile-nav-overlay :is(.mobile-nav-main-link,.mobile-nav-secondary a,.mobile-nav-sub-link,.mobile-nav-back)>svg.lucide{width:var(--ui-icon-medium);height:var(--ui-icon-medium);stroke-width:var(--ui-icon-stroke)}
+.mobile-nav-overlay .mobile-nav-cta>svg.lucide{width:var(--ui-icon-small);height:var(--ui-icon-small)}
+
+/* Inline action, form and status icons. */
+:is(.button,.text-button,.card-link,.facility-links,.mega-more,.mega-feature-card,.news-copy,.hero-note,.budget-note,.detail-note,.facility-address,.event-item,.utility-inner,.search-cta) svg.lucide{width:var(--ui-icon-small);height:var(--ui-icon-small)}
+:is(.hero-search,.facility-search,.modal-heading) > svg.lucide{width:var(--ui-icon-medium);height:var(--ui-icon-medium);color:var(--ui-icon-color)}
+:is(.hero-search,.facility-search,.modal-heading):focus-within>svg.lucide{color:var(--primary)}
+:is(.card-arrow,.mega-item-arrow,.search-results button>svg.lucide,.faq-item button>svg.lucide,.facility-filter>svg.lucide){width:var(--ui-icon-small);height:var(--ui-icon-small)}
+.facility-filter.active>svg.lucide,.faq-item.expanded button>svg.lucide{color:var(--primary)}
+.empty-state>svg.lucide,.gallery-fallback>svg.lucide,.profile-visual>svg.lucide,.news-image>svg.lucide{width:var(--ui-icon-large);height:var(--ui-icon-large)}
+
+/* Photo placeholders are neutral; preserve image dimensions and labels. */
+#berita .news-image:not(.has-news-photo){background:var(--surface);color:var(--muted)}
+#berita .news-image:before,#berita .news-image:after{display:none}
+.gallery-fallback{background:var(--surface);color:var(--muted)}
+
+/* Keep civic logos, information cards, text badges and functional Leaflet controls intact. */
+.gallery-card figcaption .icon-button{background:transparent;border-color:transparent;color:#fff}
+.gallery-card figcaption .icon-button:hover{color:#fff;opacity:.85}
+/* Final icon coverage: teleported dialogs, header and image overlays. */
+#app .brand-icon{background:transparent;border-color:transparent;box-shadow:none;border-radius:0;color:var(--primary)}
+#app .brand-icon>svg.lucide{width:22px;height:22px;stroke-width:var(--ui-icon-stroke)}
+.modal-overlay .icon-button{background:transparent;border-color:transparent;box-shadow:none;color:var(--muted)}
+.modal-overlay .icon-button:hover{color:var(--primary)}
+.modal-overlay .icon-button>svg.lucide{width:20px;height:20px}
+#app .gallery-card figcaption .icon-button{background:transparent;border-color:transparent;color:#fff}
+#app .gallery-card figcaption .icon-button:hover{color:#fff;opacity:.85}
+.map-sidebar h3>svg.lucide{width:20px;height:20px;color:var(--muted)}
+.hero-photo figcaption svg.lucide{width:16px;height:16px}
+.profile-visual>svg.lucide{color:#d1fae5}
+@media(prefers-reduced-motion:reduce){#app .icon-button,.mobile-nav-overlay .mobile-nav-close{transition:none}}

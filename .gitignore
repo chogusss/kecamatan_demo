@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vercel/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+
+# Local development and audit files
+.apple-ui-audit/
+.rollback-backup/
+snapgent-extension/
+*.cjs
+validation-priority2.json
+news-image-sources.json
+*.bak
+*.backup
+*.news-backup
+*.backup.*
+*.bak.*
+/[[]p
+
+# Logs and caches
+*.log
+.cache/
+.vite/
+coverage/
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
