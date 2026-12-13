@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import PwaControls from './PwaControls.vue'
 </script>
 
 <template>
   <RouterView />
+  <PwaControls />
 </template>
